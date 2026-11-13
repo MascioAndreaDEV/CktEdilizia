@@ -1,12 +1,19 @@
 // === SEZIONE 1: IMPORT DEI COMPONENTI, CONFIGURAZIONE E ICONE ===
 import { Award, PaintRoller, Hammer, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG, getWhatsappUrl } from './config/siteConfig';
+import Navbar from './components/Navbar';
+import MobileStickyBar from './components/MobileStickyBar';
 
 // === SEZIONE 2: COMPONENTE PRINCIPALE APP (LAYOUT MOBILE-FIRST) ===
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-text font-body">
-      {/* === SEZIONE 3: ANTEPRIMA DEL DESIGN SYSTEM DEFINITIVO (BLACK & GOLD ELEGANCE) === */}
+    /* pb-24 su mobile lascia lo spazio necessario alla MobileStickyBar fissa in basso,
+       evitando che copra gli ultimi contenuti della pagina; md:pb-0 lo azzera da tablet in su */
+    <div className="min-h-screen bg-bg pb-24 text-text font-body md:pb-0">
+      {/* === SEZIONE 3: HEADER DI NAVIGAZIONE STICKY === */}
+      <Navbar />
+
+      {/* === SEZIONE 4: ANTEPRIMA DEL DESIGN SYSTEM DEFINITIVO (BLACK & GOLD ELEGANCE) === */}
       {/* Mobile-First: px-4 py-8 e colonna singola su smartphone, espanso con md: su tablet/desktop */}
       <main className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8 md:py-14">
         {/* Card Hero di Verifica Palette & Tipografia Definitive */}
@@ -77,6 +84,9 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      {/* === SEZIONE 5: BARRA INFERIORE FISSA SU SMARTPHONE (CHIAMATA + WHATSAPP) === */}
+      <MobileStickyBar />
     </div>
   );
 }
