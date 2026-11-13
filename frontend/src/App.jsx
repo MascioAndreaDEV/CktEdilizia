@@ -3,6 +3,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesSection from './components/ServicesSection';
 import TargetSection from './components/TargetSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
 
 // === SEZIONE 2: COMPONENTE PRINCIPALE APP (LAYOUT MOBILE-FIRST) ===
@@ -24,9 +26,15 @@ export default function App() {
 
         {/* Sezione Target: Privati, B&B, Studi Tecnici/Agenzie, Negozi/Uffici */}
         <TargetSection />
+
+        {/* Sezione Testimonianze: 3 Recensioni Clienti Recenti su Roma */}
+        <TestimonialsSection />
       </main>
 
-      {/* === SEZIONE 5: BARRA INFERIORE FISSA SU SMARTPHONE (CHIAMATA + WHATSAPP) === */}
+      {/* === SEZIONE 5: FOOTER AZIENDALE CON ACCESSO AREA ARTIGIANO === */}
+      <Footer />
+
+      {/* === SEZIONE 6: BARRA INFERIORE FISSA SU SMARTPHONE (CHIAMATA + WHATSAPP) === */}
       <MobileStickyBar />
     </div>
   );
