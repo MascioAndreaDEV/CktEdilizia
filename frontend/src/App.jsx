@@ -1,5 +1,6 @@
-// === SEZIONE 1: IMPORT DEI COMPONENTI E DELLE ICONE ===
+// === SEZIONE 1: IMPORT DEI COMPONENTI, CONFIGURAZIONE E ICONE ===
 import { Award, PaintRoller, Hammer, MessageCircle, Phone } from 'lucide-react';
+import { SITE_CONFIG, getWhatsappUrl } from './config/siteConfig';
 
 // === SEZIONE 2: COMPONENTE PRINCIPALE APP (LAYOUT MOBILE-FIRST) ===
 export default function App() {
@@ -13,12 +14,14 @@ export default function App() {
           {/* Badge 10+ Anni di Esperienza & Area Geografica */}
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-on-accent">
             <Award className="h-4 w-4" />
-            <span>10+ Anni di Esperienza • Roma e Dintorni</span>
+            <span>
+              {SITE_CONFIG.experienceBadge} • {SITE_CONFIG.serviceArea}
+            </span>
           </div>
 
           {/* Titolo principale con Space Grotesk (font-heading) */}
           <h1 className="font-heading text-3xl font-bold uppercase leading-tight tracking-tight md:text-5xl">
-            CktEdilizia: Tinteggiatura &amp; Opere in Cartongesso
+            {SITE_CONFIG.brandName}: {SITE_CONFIG.tagline}
           </h1>
 
           {/* Paragrafo descrittivo con DM Sans (font-body) */}
@@ -30,15 +33,17 @@ export default function App() {
           {/* Pulsanti Touch-Friendly Mobile-First (min-h-[48px], impilati su mobile con flex-col) */}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
-              href="tel:+390000000000"
+              href={SITE_CONFIG.phoneHref}
               className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-heading text-sm font-bold uppercase tracking-wide text-on-accent shadow-md transition active:scale-95"
             >
               <Phone className="h-4 w-4" />
-              Chiama Ora per Sopralluogo
+              Chiama Ora ({SITE_CONFIG.phoneDisplay})
             </a>
 
             <a
-              href="#whatsapp"
+              href={getWhatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
               className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 font-heading text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/20"
             >
               <MessageCircle className="h-4 w-4" />
