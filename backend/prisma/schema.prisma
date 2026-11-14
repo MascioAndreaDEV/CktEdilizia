@@ -1,0 +1,44 @@
+// === SEZIONE 1: CONFIGURAZIONE GENERATORE E DATASOURCE SQLITE ===
+// Usiamo SQLite per avere un database relazionale SQL completo su file singolo (dev.db),
+// immediato da gestire e senza dover installare un server DB esterno.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// === SEZIONE 2: MODELLO RICHIESTE DI PREVENTIVO (DAL QUESTIONARIO CLIENTE) ===
+// Raccoglie i 4 dati essenziali richiesti dal cliente:
+// 1. Nome e Numero di Telefono (fullName, phone)
+// 2. Indirizzo / Zona dell'immobile a Roma (addressZone)
+// 3. Metratura approssimativa o numero di stanze (squareMetersOrRooms)
+// 4. Foto opzionale del danno o della parete caricata via Multer (photoUrl)
+model QuoteRequest {
+  id                  Int      @id @default(autoincrement())
+  fullName            String
+  phone               String
+  addressZone         String
+  squareMetersOrRooms String
+  serviceType         String   @default("Tinteggiatura & Cartongesso")
+  notes               String?
+  photoUrl            String?
+  createdAt           DateTime @default(now())
+}
+
+// === SEZIONE 3: MODELLO PORTFOLIO LAVORI (AGGIORNABILE IN AUTONOMIA DAL CLIENTE) ===
+// Permette di partire con pochi lavori selezionati e di aggiungerne di nuovi
+// direttamente dal sito tramite PIN artigiano e upload fotografico.
+model PortfolioItem {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String   // "Tinteggiatura" oppure "Cartongesso"
+  romeZone    String   // Es. "Roma • Prati", "Roma • EUR"
+  description String
+  imageUrl    String
+  createdAt   DateTime @default(now())
+}
+

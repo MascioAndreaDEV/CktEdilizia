@@ -1,0 +1,5 @@
+# === SEZIONE: AUTORIZZAZIONE SCRIPT DI BUILD PRISMA (PNPM V12) ===
+allowBuilds:
+  "@prisma/client": true
+  "@prisma/engines": true
+  prisma: true
