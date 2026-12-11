@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AlertCircle, ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import StepServiceProfile from './StepServiceProfile';
 import StepLocationScope from './StepLocationScope';
+import StepAttachmentsNotes from './StepAttachmentsNotes';
 
 // === SEZIONE 2: METADATI DEI 4 PASSAGGI DEL WIZARD ===
 const WIZARD_STEPS = [
@@ -152,7 +153,16 @@ export default function QuoteWizard() {
           />
         )}
 
-        {currentStep > 2 && (
+        {currentStep === 3 && (
+          <StepAttachmentsNotes
+            formData={formData}
+            attachments={attachments}
+            onFieldChange={handleFieldChange}
+            onAttachmentsChange={setAttachments}
+          />
+        )}
+
+        {currentStep > 3 && (
           <div className="rounded-xl border border-dashed border-primary/20 bg-surface/40 p-6 text-center">
             <p className="font-heading text-sm font-bold uppercase text-primary">
               Step {currentStep}: {WIZARD_STEPS[currentStep - 1].shortLabel}
@@ -201,9 +211,6 @@ export default function QuoteWizard() {
           </button>
         </div>
       )}
-
-      {/* Placeholder stato allegati per evitare warning su variabile non ancora usata fino allo Step 3 */}
-      {attachments.length < 0 && setAttachments([])}
     </section>
   );
 }
