@@ -1,5 +1,6 @@
 // === SEZIONE 1: IMPORT DEI COMPONENTI SPA ===
 import Navbar from './components/Navbar';
+import QuoteWizard from './components/wizard/QuoteWizard';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
 
@@ -29,12 +30,8 @@ export default function App() {
           </p>
         </div>
 
-        {/* Segnaposto temporaneo del Wizard (verrà sostituito nel Checkpoint 3) */}
-        <div className="rounded-2xl border border-primary/10 bg-bg p-6 text-center shadow-sm">
-          <p className="font-heading text-sm font-semibold uppercase tracking-wide text-primary">
-            Contenitore Wizard — In arrivo al Checkpoint 3
-          </p>
-        </div>
+        {/* Wizard Guidato a 4 Step */}
+        <QuoteWizard />
       </main>
 
       {/* === SEZIONE 5: FOOTER ESSENZIALE === */}

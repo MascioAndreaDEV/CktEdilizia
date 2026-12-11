@@ -1,0 +1,201 @@
+// === SEZIONE 1: IMPORT HOOK DI REACT, ICONE E COMPONENTI STEP ===
+import { useState } from 'react';
+import { AlertCircle, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import StepServiceProfile from './StepServiceProfile';
+
+// === SEZIONE 2: METADATI DEI 4 PASSAGGI DEL WIZARD ===
+const WIZARD_STEPS = [
+  { id: 1, shortLabel: 'Servizio' },
+  { id: 2, shortLabel: 'Immobile' },
+  { id: 3, shortLabel: 'Allegati' },
+  { id: 4, shortLabel: 'Riepilogo' },
+];
+
+// Stato iniziale centralizzato per facilitare reset o estensioni future
+const INITIAL_FORM_DATA = {
+  serviceId: '',
+  clientTypeId: '',
+  zone: '',
+  scopeMode: 'sqm', // 'sqm' (metri quadri) oppure 'rooms' (numero stanze)
+  scopeValue: '',
+  conditions: [],
+  notes: '',
+  name: '',
+  phone: '',
+};
+
+// === SEZIONE 3: COMPONENTE CONTENITORE QUOTE WIZARD ===
+export default function QuoteWizard() {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  const [attachments, setAttachments] = useState([]);
+  const [error, setError] = useState('');
+
+  // === SEZIONE 4: HANDLER DI AGGIORNAMENTO CAMPI E VALIDAZIONE PER STEP ===
+  const handleFieldChange = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (error) setError('');
+  };
+
+  // Controlla che i campi obbligatori dello step corrente siano compilati prima di avanzare
+  const validateCurrentStep = () => {
+    if (currentStep === 1) {
+      if (!formData.serviceId) {
+        return 'Seleziona il tipo di lavoro principale per continuare.';
+      }
+      if (!formData.clientTypeId) {
+        return 'Seleziona chi richiede il lavoro (Privato, B&B, Studio o Negozio).';
+      }
+    }
+
+    if (currentStep === 2) {
+      if (!formData.zone.trim()) {
+        return 'Indica la zona o il quartiere di Roma (es. Prati, EUR, Centro).';
+      }
+      if (!formData.scopeValue.trim()) {
+        return 'Inserisci una stima della metratura (m²) o del numero di stanze.';
+      }
+    }
+
+    if (currentStep === 4) {
+      if (!formData.name.trim() || !formData.phone.trim()) {
+        return 'Inserisci nome e numero di telefono per completare la richiesta.';
+      }
+    }
+
+    return '';
+  };
+
+  const handleNext = () => {
+    const validationError = validateCurrentStep();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setError('');
+    setCurrentStep((prev) => Math.min(prev + 1, WIZARD_STEPS.length));
+  };
+
+  const handleBack = () => {
+    setError('');
+    setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
+
+  const progressPercentage = (currentStep / WIZARD_STEPS.length) * 100;
+
+  return (
+    <section
+      aria-label="Wizard richiesta panoramica lavoro"
+      className="rounded-2xl border border-primary/10 bg-bg p-5 shadow-lg sm:p-8"
+    >
+      {/* === SEZIONE 5: BARRA DI AVANZAMENTO E INDICATORI STEP === */}
+      <div className="mb-6">
+        <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
+          <span>
+            Passaggio {currentStep} di {WIZARD_STEPS.length}
+          </span>
+          <span className="font-heading text-primary">
+            {WIZARD_STEPS[currentStep - 1].shortLabel}
+          </span>
+        </div>
+
+        {/* Barra di progresso continua */}
+        <div className="h-2 w-full overflow-hidden rounded-full bg-surface">
+          <div
+            className="h-full rounded-full bg-accent transition-all duration-300"
+            style={{ width: `${progressPercentage}%` }}
+          />
+        </div>
+
+        {/* Pillole numerate degli step */}
+        <ol className="mt-4 grid grid-cols-4 gap-2">
+          {WIZARD_STEPS.map((step) => {
+            const isCompleted = step.id < currentStep;
+            const isActive = step.id === currentStep;
+            return (
+              <li
+                key={step.id}
+                className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition ${
+                  isActive
+                    ? 'bg-primary font-bold text-white'
+                    : isCompleted
+                      ? 'bg-accent/20 font-semibold text-primary'
+                      : 'bg-surface/60 text-muted'
+                }`}
+              >
+                {isCompleted ? (
+                  <Check className="h-3.5 w-3.5 text-primary" />
+                ) : (
+                  <span>{step.id}.</span>
+                )}
+                <span className="hidden sm:inline">{step.shortLabel}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      {/* === SEZIONE 6: CONTENUTO DINAMICO DELLO STEP CORRENTE === */}
+      <div className="min-h-[260px]">
+        {currentStep === 1 && (
+          <StepServiceProfile
+            formData={formData}
+            onChange={handleFieldChange}
+          />
+        )}
+
+        {currentStep > 1 && (
+          <div className="rounded-xl border border-dashed border-primary/20 bg-surface/40 p-6 text-center">
+            <p className="font-heading text-sm font-bold uppercase text-primary">
+              Step {currentStep}: {WIZARD_STEPS[currentStep - 1].shortLabel}
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              Questo passaggio verrà completato nei prossimi checkpoint.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* === SEZIONE 7: MESSAGGIO DI ERRORE VALIDAZIONE INLINE === */}
+      {error && (
+        <div
+          role="alert"
+          className="mt-5 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800 sm:text-sm"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {/* === SEZIONE 8: PULSANTI DI NAVIGAZIONE INDIETRO / AVANTI (MOBILE-FIRST) === */}
+      {currentStep < WIZARD_STEPS.length && (
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-surface pt-5">
+          {currentStep > 1 ? (
+            <button
+              type="button"
+              onClick={handleBack}
+              className="flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/20 bg-white px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-primary transition hover:bg-surface/60 active:scale-95"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Indietro
+            </button>
+          ) : (
+            <div />
+          )}
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 sm:text-sm"
+          >
+            Avanti
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Placeholder stato allegati per evitare warning su variabile non ancora usata fino allo Step 3 */}
+      {attachments.length < 0 && setAttachments([])}
+    </section>
+  );
+}
