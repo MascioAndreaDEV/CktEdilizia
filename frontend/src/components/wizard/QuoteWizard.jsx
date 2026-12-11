@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { AlertCircle, ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import StepServiceProfile from './StepServiceProfile';
+import StepLocationScope from './StepLocationScope';
 
 // === SEZIONE 2: METADATI DEI 4 PASSAGGI DEL WIZARD ===
 const WIZARD_STEPS = [
@@ -144,7 +145,14 @@ export default function QuoteWizard() {
           />
         )}
 
-        {currentStep > 1 && (
+        {currentStep === 2 && (
+          <StepLocationScope
+            formData={formData}
+            onChange={handleFieldChange}
+          />
+        )}
+
+        {currentStep > 2 && (
           <div className="rounded-xl border border-dashed border-primary/20 bg-surface/40 p-6 text-center">
             <p className="font-heading text-sm font-bold uppercase text-primary">
               Step {currentStep}: {WIZARD_STEPS[currentStep - 1].shortLabel}
