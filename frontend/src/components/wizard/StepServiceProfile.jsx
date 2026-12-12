@@ -16,10 +16,10 @@ export default function StepServiceProfile({ formData, onChange }) {
     <div className="flex flex-col gap-6">
       {/* === SEZIONE 3: SELEZIONE TIPO DI LAVORO === */}
       <div>
-        <h2 className="font-heading text-lg font-bold text-primary sm:text-xl">
+        <h2 className="font-heading text-lg font-bold text-ink sm:text-xl">
           1. Di che lavoro hai bisogno?
         </h2>
-        <p className="mt-1 text-xs text-muted sm:text-sm">
+        <p className="mt-1 text-xs text-ink-muted sm:text-sm">
           Scegli l&apos;intervento principale su Roma e dintorni.
         </p>
 
@@ -34,15 +34,15 @@ export default function StepServiceProfile({ formData, onChange }) {
                 onClick={() => onChange('serviceId', service.id)}
                 className={`flex min-h-[76px] flex-col items-start justify-between rounded-xl border p-4 text-left transition active:scale-[0.99] ${
                   isSelected
-                    ? 'border-primary bg-primary text-white shadow-md'
-                    : 'border-primary/15 bg-surface/40 text-primary hover:border-accent hover:bg-surface/70'
+                    ? 'border-accent bg-primary text-white shadow-md ring-1 ring-accent dark:bg-accent/15'
+                    : 'border-line bg-card-soft text-ink hover:border-accent'
                 }`}
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-heading text-sm font-bold">
                     <Paintbrush
                       className={`h-4 w-4 shrink-0 ${
-                        isSelected ? 'text-accent' : 'text-primary'
+                        isSelected ? 'text-accent' : 'text-accent'
                       }`}
                     />
                     {service.label}
@@ -53,7 +53,7 @@ export default function StepServiceProfile({ formData, onChange }) {
                 </div>
                 <p
                   className={`mt-1.5 text-xs leading-relaxed ${
-                    isSelected ? 'text-white/80' : 'text-muted'
+                    isSelected ? 'text-white/85' : 'text-ink-muted'
                   }`}
                 >
                   {service.description}
@@ -66,7 +66,7 @@ export default function StepServiceProfile({ formData, onChange }) {
 
       {/* === SEZIONE 4: SELEZIONE PROFILO CLIENTE === */}
       <div>
-        <h3 className="font-heading text-base font-bold text-primary sm:text-lg">
+        <h3 className="font-heading text-base font-bold text-ink sm:text-lg">
           2. Chi richiede l&apos;intervento?
         </h3>
 
@@ -83,7 +83,7 @@ export default function StepServiceProfile({ formData, onChange }) {
                 className={`flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition active:scale-[0.99] sm:text-sm ${
                   isSelected
                     ? 'border-accent bg-accent text-on-accent shadow-sm'
-                    : 'border-primary/15 bg-white text-primary hover:border-primary/40 hover:bg-surface/40'
+                    : 'border-line bg-input text-ink hover:border-accent/60'
                 }`}
               >
                 <span className="flex items-center gap-2">

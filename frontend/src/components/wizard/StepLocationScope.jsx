@@ -20,23 +20,23 @@ export default function StepLocationScope({ formData, onChange }) {
       <div>
         <label
           htmlFor="wizard-zone"
-          className="block font-heading text-lg font-bold text-primary sm:text-xl"
+          className="block font-heading text-lg font-bold text-ink sm:text-xl"
         >
           1. Dove si trova l&apos;immobile?
         </label>
-        <p className="mt-1 text-xs text-muted sm:text-sm">
+        <p className="mt-1 text-xs text-ink-muted sm:text-sm">
           Scrivi il quartiere o scegli una macro-zona rapida di Roma e dintorni.
         </p>
 
         <div className="relative mt-3">
-          <MapPin className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
+          <MapPin className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <input
             id="wizard-zone"
             type="text"
             value={formData.zone}
             onChange={(event) => onChange('zone', event.target.value)}
             placeholder="Es. Monteverde, San Giovanni, Frascati..."
-            className="min-h-[44px] w-full rounded-xl border border-primary/20 bg-white py-2.5 pr-4 pl-10 text-sm text-primary placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+            className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           />
         </div>
 
@@ -51,8 +51,8 @@ export default function StepLocationScope({ formData, onChange }) {
                 onClick={() => onChange('zone', zoneName)}
                 className={`min-h-[36px] rounded-full border px-3 py-1 text-xs font-semibold transition ${
                   isActive
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-primary/15 bg-surface/50 text-primary hover:border-accent'
+                    ? 'border-accent bg-accent text-on-accent'
+                    : 'border-line bg-card-soft text-ink hover:border-accent'
                 }`}
               >
                 {zoneName}
@@ -64,19 +64,19 @@ export default function StepLocationScope({ formData, onChange }) {
 
       {/* === SEZIONE 4: DIMENSIONE STIMATA (METRATURA M² O NUMERO STANZE) === */}
       <div>
-        <span className="block font-heading text-base font-bold text-primary sm:text-lg">
+        <span className="block font-heading text-base font-bold text-ink sm:text-lg">
           2. Quanto è grande l&apos;area da lavorare?
         </span>
 
         {/* Selettore modalità m² vs Stanze */}
-        <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-surface/60 p-1">
+        <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-card-soft p-1">
           <button
             type="button"
             onClick={() => onChange('scopeMode', 'sqm')}
             className={`min-h-[44px] rounded-lg px-3 py-2 font-heading text-xs font-bold uppercase tracking-wide transition ${
               formData.scopeMode === 'sqm'
-                ? 'bg-primary text-white shadow-sm'
-                : 'text-primary hover:bg-white/60'
+                ? 'bg-accent text-on-accent shadow-sm'
+                : 'text-ink hover:bg-card/60'
             }`}
           >
             Metri Quadri (m²)
@@ -86,8 +86,8 @@ export default function StepLocationScope({ formData, onChange }) {
             onClick={() => onChange('scopeMode', 'rooms')}
             className={`min-h-[44px] rounded-lg px-3 py-2 font-heading text-xs font-bold uppercase tracking-wide transition ${
               formData.scopeMode === 'rooms'
-                ? 'bg-primary text-white shadow-sm'
-                : 'text-primary hover:bg-white/60'
+                ? 'bg-accent text-on-accent shadow-sm'
+                : 'text-ink hover:bg-card/60'
             }`}
           >
             Numero Stanze
@@ -95,7 +95,7 @@ export default function StepLocationScope({ formData, onChange }) {
         </div>
 
         <div className="relative mt-3">
-          <Ruler className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
+          <Ruler className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <input
             id="wizard-scope-value"
             type="number"
@@ -108,16 +108,16 @@ export default function StepLocationScope({ formData, onChange }) {
                 ? 'Es. 85 (m² approssimativi)'
                 : 'Es. 3 (stanze / ambienti)'
             }
-            className="min-h-[44px] w-full rounded-xl border border-primary/20 bg-white py-2.5 pr-4 pl-10 text-sm text-primary placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+            className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           />
         </div>
       </div>
 
       {/* === SEZIONE 5: STATO DEGLI AMBIENTI (OPZIONALE, MULTI-SELEZIONE) === */}
       <div>
-        <span className="block font-heading text-base font-bold text-primary sm:text-lg">
+        <span className="block font-heading text-base font-bold text-ink sm:text-lg">
           3. Condizioni particolari?{' '}
-          <span className="font-body text-xs font-normal text-muted">
+          <span className="font-body text-xs font-normal text-ink-muted">
             (opzionale)
           </span>
         </span>
@@ -133,13 +133,13 @@ export default function StepLocationScope({ formData, onChange }) {
                 onClick={() => handleToggleCondition(condition)}
                 className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs font-medium transition sm:text-sm ${
                   isChecked
-                    ? 'border-accent bg-accent/20 font-semibold text-primary'
-                    : 'border-primary/15 bg-white text-primary hover:bg-surface/40'
+                    ? 'border-accent bg-accent/20 font-semibold text-ink'
+                    : 'border-line bg-input text-ink hover:border-accent/50'
                 }`}
               >
                 <span>{condition}</span>
                 {isChecked && (
-                  <Check className="h-4 w-4 shrink-0 text-primary" />
+                  <Check className="h-4 w-4 shrink-0 text-accent" />
                 )}
               </button>
             );

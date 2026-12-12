@@ -36,10 +36,10 @@ export default function StepContactSummary({
     <div className="flex flex-col gap-6">
       {/* === SEZIONE 3: DATI DI CONTATTO OBBLIGATORI === */}
       <div>
-        <h2 className="font-heading text-lg font-bold text-primary sm:text-xl">
+        <h2 className="font-heading text-lg font-bold text-ink sm:text-xl">
           1. I tuoi recapiti per ricontattarti
         </h2>
-        <p className="mt-1 text-xs text-muted sm:text-sm">
+        <p className="mt-1 text-xs text-ink-muted sm:text-sm">
           Inserisci nome e telefono per completare il messaggio di richiesta.
         </p>
 
@@ -47,12 +47,12 @@ export default function StepContactSummary({
           <div>
             <label
               htmlFor="wizard-name"
-              className="mb-1 block text-xs font-semibold text-primary"
+              className="mb-1 block text-xs font-semibold text-ink"
             >
               Nome e Cognome *
             </label>
             <div className="relative">
-              <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
+              <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
               <input
                 id="wizard-name"
                 type="text"
@@ -60,7 +60,7 @@ export default function StepContactSummary({
                 value={formData.name}
                 onChange={(event) => onFieldChange('name', event.target.value)}
                 placeholder="Es. Marco Rossi"
-                className="min-h-[44px] w-full rounded-xl border border-primary/20 bg-white py-2.5 pr-4 pl-10 text-sm text-primary placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+                className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
             </div>
           </div>
@@ -68,12 +68,12 @@ export default function StepContactSummary({
           <div>
             <label
               htmlFor="wizard-phone"
-              className="mb-1 block text-xs font-semibold text-primary"
+              className="mb-1 block text-xs font-semibold text-ink"
             >
               Numero di Telefono *
             </label>
             <div className="relative">
-              <Phone className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
+              <Phone className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
               <input
                 id="wizard-phone"
                 type="tel"
@@ -82,7 +82,7 @@ export default function StepContactSummary({
                 value={formData.phone}
                 onChange={(event) => onFieldChange('phone', event.target.value)}
                 placeholder="Es. 333 123 4567"
-                className="min-h-[44px] w-full rounded-xl border border-primary/20 bg-white py-2.5 pr-4 pl-10 text-sm text-primary placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+                className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
             </div>
           </div>
@@ -91,8 +91,8 @@ export default function StepContactSummary({
 
       {/* === SEZIONE 4: PROMEMORIA ALLEGATI PER WHATSAPP (SE PRESENTI) === */}
       {attachments.length > 0 && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-accent/50 bg-accent/10 px-3.5 py-3 text-xs text-primary">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-accent/50 bg-accent/15 px-3.5 py-3 text-xs text-ink">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
           <p className="leading-relaxed">
             Hai selezionato <strong>{attachments.length} file</strong>: quando
             si aprirà la chat WhatsApp con il testo già pronto, ricordati di
@@ -104,7 +104,7 @@ export default function StepContactSummary({
       {/* === SEZIONE 5: ANTEPRIMA LIVE DEL MESSAGGIO GENERATO === */}
       <div>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-primary">
+          <span className="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-ink">
             <MessageSquareText className="h-4 w-4 text-accent" />
             Anteprima messaggio pronto
           </span>
@@ -112,11 +112,11 @@ export default function StepContactSummary({
           <button
             type="button"
             onClick={handleCopyMessage}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-primary/15 bg-white px-3 py-1 text-xs font-semibold text-primary transition hover:bg-surface/60"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-line bg-card-soft px-3 py-1 text-xs font-semibold text-ink transition hover:border-accent"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-green-600" />
+                <Check className="h-3.5 w-3.5 text-green-500" />
                 Copiato
               </>
             ) : (
@@ -128,7 +128,7 @@ export default function StepContactSummary({
           </button>
         </div>
 
-        <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap rounded-xl border border-primary/15 bg-surface/40 p-4 font-body text-xs leading-relaxed text-primary sm:text-sm">
+        <pre className="max-h-60 overflow-y-auto whitespace-pre-wrap rounded-xl border border-line bg-card-soft p-4 font-body text-xs leading-relaxed text-ink sm:text-sm">
           {previewMessage}
         </pre>
       </div>

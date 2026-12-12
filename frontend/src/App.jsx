@@ -10,7 +10,7 @@ export default function App() {
   return (
     /* flex-col + min-h-screen mantiene il Footer ancorato in basso;
        pb-24 su mobile evita che la MobileStickyBar copra i pulsanti del wizard */
-    <div className="flex min-h-screen flex-col bg-surface/40 pb-24 text-text font-body md:pb-0">
+    <div className="flex min-h-screen flex-col bg-page pb-24 text-ink font-body transition-colors duration-300 md:pb-0">
       {/* === SEZIONE 3: HEADER COMPATTO === */}
       <Navbar />
 

@@ -88,28 +88,28 @@ export default function StepAttachmentsNotes({
     <div className="flex flex-col gap-6">
       {/* === SEZIONE 6: AREA UPLOAD FOTO / PLANIMETRIA === */}
       <div>
-        <h2 className="font-heading text-lg font-bold text-primary sm:text-xl">
+        <h2 className="font-heading text-lg font-bold text-ink sm:text-xl">
           1. Vuoi allegare foto o planimetria?{' '}
-          <span className="font-body text-xs font-normal text-muted">
+          <span className="font-body text-xs font-normal text-ink-muted">
             (facoltativo)
           </span>
         </h2>
-        <p className="mt-1 text-xs text-muted sm:text-sm">
+        <p className="mt-1 text-xs text-ink-muted sm:text-sm">
           Una foto della parete, del danno o una piantina ci aiuta a capire
           subito il lavoro. Max {MAX_FILES} file (JPG, PNG, PDF).
         </p>
 
         <label
           htmlFor="wizard-attachments"
-          className="mt-3 flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-primary/25 bg-surface/40 p-5 text-center transition hover:border-accent hover:bg-surface/70"
+          className="mt-3 flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-card-soft p-5 text-center transition hover:border-accent"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-accent">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-on-accent shadow-xs">
             <Camera className="h-5 w-5" />
           </div>
-          <span className="font-heading text-sm font-bold text-primary">
+          <span className="font-heading text-sm font-bold text-ink">
             Tocca per scattare una foto o scegliere file
           </span>
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+          <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
             <ImagePlus className="h-3.5 w-3.5" />
             {attachments.length}/{MAX_FILES} allegati inseriti
           </span>
@@ -127,9 +127,9 @@ export default function StepAttachmentsNotes({
         {uploadWarning && (
           <div
             role="alert"
-            className="mt-2.5 flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900"
+            className="mt-2.5 flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-200"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <span>{uploadWarning}</span>
           </div>
         )}
@@ -140,7 +140,7 @@ export default function StepAttachmentsNotes({
             {attachments.map((item) => (
               <li
                 key={item.id}
-                className="animate-attachment-in flex items-center justify-between gap-3 rounded-xl border border-primary/15 bg-white p-2.5 shadow-xs"
+                className="animate-attachment-in flex items-center justify-between gap-3 rounded-xl border border-line bg-input p-2.5 shadow-xs"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {item.isImage && item.previewUrl ? (
@@ -150,16 +150,18 @@ export default function StepAttachmentsNotes({
                       className="h-12 w-12 shrink-0 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-card-soft text-accent">
                       <FileText className="h-5 w-5" />
                     </div>
                   )}
 
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-primary">
+                    <p className="truncate text-xs font-semibold text-ink">
                       {item.name}
                     </p>
-                    <p className="text-[11px] text-muted">{item.sizeLabel}</p>
+                    <p className="text-[11px] text-ink-muted">
+                      {item.sizeLabel}
+                    </p>
                   </div>
                 </div>
 
@@ -167,7 +169,7 @@ export default function StepAttachmentsNotes({
                   type="button"
                   onClick={() => handleRemoveAttachment(item.id)}
                   aria-label={`Rimuovi ${item.name}`}
-                  className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-red-50 hover:text-red-600"
+                  className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg text-ink-muted transition hover:bg-red-500/15 hover:text-red-500"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -181,10 +183,10 @@ export default function StepAttachmentsNotes({
       <div>
         <label
           htmlFor="wizard-notes"
-          className="block font-heading text-base font-bold text-primary sm:text-lg"
+          className="block font-heading text-base font-bold text-ink sm:text-lg"
         >
           2. Note o dettagli utili{' '}
-          <span className="font-body text-xs font-normal text-muted">
+          <span className="font-body text-xs font-normal text-ink-muted">
             (facoltativo)
           </span>
         </label>
@@ -194,7 +196,7 @@ export default function StepAttachmentsNotes({
           value={formData.notes}
           onChange={(event) => onFieldChange('notes', event.target.value)}
           placeholder="Es. Soffitti alti 3,20m, vorrei una pittura lavabile chiara o una veletta LED in salotto..."
-          className="mt-2 w-full rounded-xl border border-primary/20 bg-white p-3.5 text-sm text-primary placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+          className="mt-2 w-full rounded-xl border border-line bg-input p-3.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
         />
       </div>
     </div>

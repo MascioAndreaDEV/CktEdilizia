@@ -1,5 +1,6 @@
 /* === SEZIONE 1: IMPORTAZIONE MOTORE TAILWIND CSS V4 === */
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* === SEZIONE 2: DESIGN SYSTEM DEFINITIVO IN @theme (TAILWIND CSS V4) === */
 /* La direttiva @theme genera automaticamente tutte le utility classes semantiche

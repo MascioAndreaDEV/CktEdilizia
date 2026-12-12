@@ -110,21 +110,21 @@ export default function QuoteWizard() {
   return (
     <section
       aria-label="Wizard richiesta panoramica lavoro"
-      className="rounded-2xl border border-primary/10 bg-bg p-5 shadow-lg sm:p-8"
+      className="rounded-2xl border border-line bg-card p-5 shadow-xl transition-colors duration-300 sm:p-8"
     >
       {/* === SEZIONE 5: BARRA DI AVANZAMENTO E INDICATORI STEP === */}
       <div className="mb-6">
-        <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
+        <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-muted">
           <span>
             Passaggio {currentStep} di {WIZARD_STEPS.length}
           </span>
-          <span className="font-heading text-primary">
+          <span className="font-heading text-accent">
             {WIZARD_STEPS[currentStep - 1].shortLabel}
           </span>
         </div>
 
         {/* Barra di progresso continua sincronizzata con l'animazione dello step */}
-        <div className="h-2 w-full overflow-hidden rounded-full bg-surface">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-card-soft">
           <div
             className="h-full rounded-full bg-accent transition-all duration-500 ease-out"
             style={{ width: `${progressPercentage}%` }}
@@ -141,14 +141,14 @@ export default function QuoteWizard() {
                 key={step.id}
                 className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition ${
                   isActive
-                    ? 'bg-primary font-bold text-white'
+                    ? 'bg-accent font-bold text-on-accent shadow-xs'
                     : isCompleted
-                      ? 'bg-accent/20 font-semibold text-primary'
-                      : 'bg-surface/60 text-muted'
+                      ? 'bg-accent/20 font-semibold text-ink'
+                      : 'bg-card-soft text-ink-muted'
                 }`}
               >
                 {isCompleted ? (
-                  <Check className="h-3.5 w-3.5 text-primary" />
+                  <Check className="h-3.5 w-3.5 text-accent" />
                 ) : (
                   <span>{step.id}.</span>
                 )}
@@ -199,20 +199,20 @@ export default function QuoteWizard() {
         <div
           key={error}
           role="alert"
-          className="animate-wizard-shake mt-5 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800 sm:text-sm"
+          className="animate-wizard-shake mt-5 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800 sm:text-sm dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
           <span>{error}</span>
         </div>
       )}
 
       {/* === SEZIONE 8: PULSANTI DI NAVIGAZIONE INDIETRO / AVANTI / INVIA (MOBILE-FIRST) === */}
-      <div className="mt-6 flex items-center justify-between gap-3 border-t border-surface pt-5">
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
         {currentStep > 1 ? (
           <button
             type="button"
             onClick={handleBack}
-            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/20 bg-white px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-primary transition hover:bg-surface/60 active:scale-95"
+            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-card-soft px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-ink transition hover:border-accent active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" />
             Indietro
