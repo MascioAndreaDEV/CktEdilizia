@@ -160,7 +160,8 @@ export default function QuoteWizard() {
       </div>
 
       {/* === SEZIONE 6: CONTENUTO DINAMICO DELLO STEP CORRENTE === */}
-      <div className="min-h-[260px]">
+      {/* key={currentStep} attiva l'animazione d'ingresso ad ogni cambio di passaggio */}
+      <div key={currentStep} className="min-h-[260px] animate-wizard-step">
         {currentStep === 1 && (
           <StepServiceProfile
             formData={formData}
