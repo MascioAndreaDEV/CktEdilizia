@@ -1,9 +1,18 @@
 // === SEZIONE 1: IMPORT HOOK DI REACT, ICONE E COMPONENTI STEP ===
 import { useState } from 'react';
-import { AlertCircle, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  MessageCircle,
+} from 'lucide-react';
+import { getWhatsappUrl } from '../../config/siteConfig';
+import { buildWizardMessage } from '../../utils/whatsappBuilder';
 import StepServiceProfile from './StepServiceProfile';
 import StepLocationScope from './StepLocationScope';
 import StepAttachmentsNotes from './StepAttachmentsNotes';
+import StepContactSummary from './StepContactSummary';
 
 // === SEZIONE 2: METADATI DEI 4 PASSAGGI DEL WIZARD ===
 const WIZARD_STEPS = [
@@ -81,6 +90,19 @@ export default function QuoteWizard() {
   const handleBack = () => {
     setError('');
     setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
+
+  // Valida Nome e Telefono allo Step 4 e apre WhatsApp con il messaggio precompilato
+  const handleSendWhatsapp = () => {
+    const validationError = validateCurrentStep();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setError('');
+    const message = buildWizardMessage(formData, attachments);
+    const whatsappUrl = getWhatsappUrl(message);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   const progressPercentage = (currentStep / WIZARD_STEPS.length) * 100;
@@ -162,15 +184,12 @@ export default function QuoteWizard() {
           />
         )}
 
-        {currentStep > 3 && (
-          <div className="rounded-xl border border-dashed border-primary/20 bg-surface/40 p-6 text-center">
-            <p className="font-heading text-sm font-bold uppercase text-primary">
-              Step {currentStep}: {WIZARD_STEPS[currentStep - 1].shortLabel}
-            </p>
-            <p className="mt-1 text-xs text-muted">
-              Questo passaggio verrà completato nei prossimi checkpoint.
-            </p>
-          </div>
+        {currentStep === 4 && (
+          <StepContactSummary
+            formData={formData}
+            attachments={attachments}
+            onFieldChange={handleFieldChange}
+          />
         )}
       </div>
 
@@ -185,22 +204,22 @@ export default function QuoteWizard() {
         </div>
       )}
 
-      {/* === SEZIONE 8: PULSANTI DI NAVIGAZIONE INDIETRO / AVANTI (MOBILE-FIRST) === */}
-      {currentStep < WIZARD_STEPS.length && (
-        <div className="mt-6 flex items-center justify-between gap-3 border-t border-surface pt-5">
-          {currentStep > 1 ? (
-            <button
-              type="button"
-              onClick={handleBack}
-              className="flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/20 bg-white px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-primary transition hover:bg-surface/60 active:scale-95"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Indietro
-            </button>
-          ) : (
-            <div />
-          )}
+      {/* === SEZIONE 8: PULSANTI DI NAVIGAZIONE INDIETRO / AVANTI / INVIA (MOBILE-FIRST) === */}
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-surface pt-5">
+        {currentStep > 1 ? (
+          <button
+            type="button"
+            onClick={handleBack}
+            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/20 bg-white px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-primary transition hover:bg-surface/60 active:scale-95"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Indietro
+          </button>
+        ) : (
+          <div />
+        )}
 
+        {currentStep < WIZARD_STEPS.length ? (
           <button
             type="button"
             onClick={handleNext}
@@ -209,8 +228,17 @@ export default function QuoteWizard() {
             Avanti
             <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
-      )}
+        ) : (
+          <button
+            type="button"
+            onClick={handleSendWhatsapp}
+            className="flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 sm:text-sm"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Invia su WhatsApp
+          </button>
+        )}
+      </div>
     </section>
   );
 }
