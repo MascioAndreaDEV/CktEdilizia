@@ -1,11 +1,13 @@
 // === SEZIONE 1: IMPORT HOOK DI REACT, ICONE E COMPONENTI STEP ===
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   Check,
+  CheckCircle2,
   MessageCircle,
+  RotateCcw,
 } from 'lucide-react';
 import { getWhatsappUrl } from '../../config/siteConfig';
 import { buildWizardMessage } from '../../utils/whatsappBuilder';
@@ -14,13 +16,15 @@ import StepLocationScope from './StepLocationScope';
 import StepAttachmentsNotes from './StepAttachmentsNotes';
 import StepContactSummary from './StepContactSummary';
 
-// === SEZIONE 2: METADATI DEI 4 PASSAGGI DEL WIZARD ===
+// === SEZIONE 2: METADATI DEI 4 PASSAGGI DEL WIZARD & CHIAVE STORAGE ===
 const WIZARD_STEPS = [
   { id: 1, shortLabel: 'Servizio' },
   { id: 2, shortLabel: 'Immobile' },
   { id: 3, shortLabel: 'Allegati' },
   { id: 4, shortLabel: 'Riepilogo' },
 ];
+
+const DRAFT_STORAGE_KEY = 'ckt-wizard-draft';
 
 // Stato iniziale centralizzato per facilitare reset o estensioni future
 const INITIAL_FORM_DATA = {
@@ -35,17 +39,75 @@ const INITIAL_FORM_DATA = {
   phone: '',
 };
 
+// Legge la bozza salvata in localStorage in modo sicuro (fallback su valori vuoti)
+function loadSavedDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 // === SEZIONE 3: COMPONENTE CONTENITORE QUOTE WIZARD ===
 export default function QuoteWizard() {
-  const [currentStep, setCurrentStep] = useState(1);
-  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  const [currentStep, setCurrentStep] = useState(() => {
+    const saved = loadSavedDraft();
+    const step = saved?.currentStep;
+    return step >= 1 && step <= WIZARD_STEPS.length ? step : 1;
+  });
+
+  const [formData, setFormData] = useState(() => {
+    const saved = loadSavedDraft();
+    return saved?.formData
+      ? { ...INITIAL_FORM_DATA, ...saved.formData }
+      : INITIAL_FORM_DATA;
+  });
+
   const [attachments, setAttachments] = useState([]);
   const [error, setError] = useState('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // === SEZIONE 4: HANDLER DI AGGIORNAMENTO CAMPI E VALIDAZIONE PER STEP ===
+  // Persistenza automatica della bozza in localStorage ad ogni modifica
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({ currentStep, formData }),
+      );
+    } catch {
+      // Ignora eventuali errori di quota o navigazione privata
+    }
+  }, [currentStep, formData]);
+
+  // Verifica se l'utente ha iniziato a compilare qualcosa per mostrare il tasto Reset
+  const hasDraftData =
+    currentStep > 1 ||
+    Boolean(formData.serviceId) ||
+    Boolean(formData.clientTypeId);
+
+  // === SEZIONE 4: HANDLER DI AGGIORNAMENTO CAMPI, RESET E VALIDAZIONE ===
   const handleFieldChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (error) setError('');
+  };
+
+  // Azzera lo stato, pulisce le anteprime in memoria e rimuove la bozza salvata
+  const handleResetWizard = () => {
+    attachments.forEach((item) => {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+    });
+    setAttachments([]);
+    setFormData(INITIAL_FORM_DATA);
+    setCurrentStep(1);
+    setError('');
+    setIsSubmitted(false);
+    try {
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // Ignora errori storage
+    }
   };
 
   // Controlla che i campi obbligatori dello step corrente siano compilati prima di avanzare
@@ -92,7 +154,7 @@ export default function QuoteWizard() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  // Valida Nome e Telefono allo Step 4 e apre WhatsApp con il messaggio precompilato
+  // Valida Nome e Telefono allo Step 4, apre WhatsApp e mostra la schermata di conferma
   const handleSendWhatsapp = () => {
     const validationError = validateCurrentStep();
     if (validationError) {
@@ -103,7 +165,55 @@ export default function QuoteWizard() {
     const message = buildWizardMessage(formData, attachments);
     const whatsappUrl = getWhatsappUrl(message);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setIsSubmitted(true);
   };
+
+  // === SEZIONE 4B: SCHERMATA FINALE DI CONFERMA POST-INVIO ===
+  if (isSubmitted) {
+    const whatsappUrl = getWhatsappUrl(
+      buildWizardMessage(formData, attachments),
+    );
+    return (
+      <section
+        aria-label="Conferma richiesta inviata"
+        className="animate-wizard-step rounded-2xl border border-line bg-card p-6 text-center shadow-xl transition-colors duration-300 sm:p-10"
+      >
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/20 text-accent">
+          <CheckCircle2 className="h-9 w-9" />
+        </div>
+
+        <h2 className="mt-4 font-heading text-2xl font-bold text-ink">
+          Messaggio pronto per WhatsApp!
+        </h2>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+          Grazie <strong>{formData.name}</strong>. Abbiamo preparato la tua
+          richiesta per la zona <strong>{formData.zone}</strong>. Se la chat non
+          si è aperta automaticamente, usa il pulsante qui sotto.
+        </p>
+
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="animate-cta-glow flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent transition hover:brightness-105 active:scale-95 sm:w-auto sm:text-sm"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Riapri WhatsApp
+          </a>
+
+          <button
+            type="button"
+            onClick={handleResetWizard}
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-card-soft px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-ink transition hover:border-accent active:scale-95 sm:w-auto sm:text-sm"
+          >
+            <RotateCcw className="h-4 w-4" />
+            Nuova Richiesta
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   const progressPercentage = (currentStep / WIZARD_STEPS.length) * 100;
 
@@ -112,15 +222,29 @@ export default function QuoteWizard() {
       aria-label="Wizard richiesta panoramica lavoro"
       className="rounded-2xl border border-line bg-card p-5 shadow-xl transition-colors duration-300 sm:p-8"
     >
-      {/* === SEZIONE 5: BARRA DI AVANZAMENTO E INDICATORI STEP === */}
+      {/* === SEZIONE 5: BARRA DI AVANZAMENTO, INDICATORI STEP E TASTO RESET === */}
       <div className="mb-6">
-        <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-muted">
+        <div className="mb-3 flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
           <span>
             Passaggio {currentStep} di {WIZARD_STEPS.length}
           </span>
-          <span className="font-heading text-accent">
-            {WIZARD_STEPS[currentStep - 1].shortLabel}
-          </span>
+
+          <div className="flex items-center gap-3">
+            {hasDraftData && (
+              <button
+                type="button"
+                onClick={handleResetWizard}
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-ink-muted transition hover:bg-card-soft hover:text-accent"
+                title="Azzera tutti i campi e ricomincia"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Ricomincia
+              </button>
+            )}
+            <span className="font-heading text-accent">
+              {WIZARD_STEPS[currentStep - 1].shortLabel}
+            </span>
+          </div>
         </div>
 
         {/* Barra di progresso continua sincronizzata con l'animazione dello step */}
