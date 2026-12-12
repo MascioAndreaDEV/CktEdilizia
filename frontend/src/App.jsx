@@ -7,31 +7,40 @@ import MobileStickyBar from './components/MobileStickyBar';
 // === SEZIONE 2: COMPONENTE PRINCIPALE APP (SPA MINIMALISTA MOBILE-FIRST) ===
 export default function App() {
   return (
-    /* flex-col + min-h-screen permette al <main> (flex-1) di occupare tutto lo spazio disponibile,
-       mantenendo il Footer sempre ancorato in basso; pb-24 su mobile evita sovrapposizioni con MobileStickyBar */
+    /* flex-col + min-h-screen mantiene il Footer ancorato in basso;
+       pb-24 su mobile evita che la MobileStickyBar copra i pulsanti del wizard */
     <div className="flex min-h-screen flex-col bg-surface/40 pb-24 text-text font-body md:pb-0">
       {/* === SEZIONE 3: HEADER COMPATTO === */}
       <Navbar />
 
-      {/* === SEZIONE 4: AREA CENTRALE DEDICATA AL WIZARD GUIDATO === */}
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-6 md:px-6 md:py-10">
-        {/* Intestazione sintetica della SPA */}
-        <div className="mb-6 text-center">
-          <span className="inline-block rounded-full bg-primary px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-accent">
-            Panoramica Rapida in 4 Passaggi
-          </span>
-          <h1 className="mt-3 font-heading text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
-            Prepara la tua richiesta per{' '}
-            <span className="text-accent">CktEdilizia</span>
-          </h1>
-          <p className="mt-2 text-sm text-muted sm:text-base">
-            Rispondi a poche domande e allega eventuali foto: otterrai subito un
-            messaggio chiaro pronto da inviare.
-          </p>
+      {/* === SEZIONE 4: CONTENUTO PRINCIPALE CON TOP-BANNER NAVY E CARD FLOTTANTE === */}
+      <main className="flex flex-1 flex-col">
+        {/* Fascia superiore Blu Navy con bagliore oro discreto per dare profondità */}
+        <div className="relative overflow-hidden bg-primary px-4 pt-7 pb-16 text-center text-white sm:pt-10 sm:pb-20 md:px-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 right-1/2 h-56 w-56 translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-2xl">
+            <span className="inline-block rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-accent">
+              Panoramica Rapida in 4 Passaggi
+            </span>
+            <h1 className="mt-3 font-heading text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
+              Prepara la tua richiesta per{' '}
+              <span className="text-accent">CktEdilizia</span>
+            </h1>
+            <p className="mt-2 text-sm text-white/80 sm:text-base">
+              Rispondi a poche domande e allega eventuali foto: otterrai subito
+              un messaggio chiaro pronto da inviare.
+            </p>
+          </div>
         </div>
 
-        {/* Wizard Guidato a 4 Step */}
-        <QuoteWizard />
+        {/* Contenitore flottante: -mt-10/-mt-12 sovrappone la card bianca al bordo inferiore Navy */}
+        <div className="relative z-10 mx-auto -mt-10 w-full max-w-3xl flex-1 px-4 pb-8 md:-mt-12 md:px-6">
+          <QuoteWizard />
+        </div>
       </main>
 
       {/* === SEZIONE 5: FOOTER ESSENZIALE === */}
