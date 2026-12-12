@@ -8,9 +8,10 @@ import {
   Trash2,
 } from 'lucide-react';
 
-// === SEZIONE 2: COSTANTI DI VALIDAZIONE ALLEGATI ===
+// === SEZIONE 2: COSTANTI DI VALIDAZIONE ALLEGATI E NOTE ===
 const MAX_FILES = 5;
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_NOTES_LENGTH = 500;
 
 // Formatta i byte in KB o MB leggibili per l'utente
 function formatFileSize(bytes) {
@@ -193,11 +194,23 @@ export default function StepAttachmentsNotes({
         <textarea
           id="wizard-notes"
           rows={3}
+          maxLength={MAX_NOTES_LENGTH}
           value={formData.notes}
           onChange={(event) => onFieldChange('notes', event.target.value)}
           placeholder="Es. Soffitti alti 3,20m, vorrei una pittura lavabile chiara o una veletta LED in salotto..."
           className="mt-2 w-full rounded-xl border border-line bg-input p-3.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
         />
+        <div className="mt-1 flex justify-end">
+          <span
+            className={`text-[11px] font-medium ${
+              formData.notes.length > MAX_NOTES_LENGTH * 0.85
+                ? 'text-accent'
+                : 'text-ink-muted'
+            }`}
+          >
+            {formData.notes.length}/{MAX_NOTES_LENGTH} caratteri
+          </span>
+        </div>
       </div>
     </div>
   );

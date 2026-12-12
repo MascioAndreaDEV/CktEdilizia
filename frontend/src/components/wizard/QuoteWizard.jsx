@@ -50,6 +50,12 @@ function loadSavedDraft() {
   }
 }
 
+// Verifica un numero di telefono italiano (cellulare 3xx o fisso 0xx), ignorando spazi e +39
+function isValidItalianPhone(rawPhone) {
+  const cleaned = rawPhone.replace(/[\s\-().]/g, '').replace(/^(\+39|0039)/, '');
+  return /^(3\d{8,9}|0\d{5,10})$/.test(cleaned);
+}
+
 // === SEZIONE 3: COMPONENTE CONTENITORE QUOTE WIZARD ===
 export default function QuoteWizard() {
   const [currentStep, setCurrentStep] = useState(() => {
@@ -131,8 +137,14 @@ export default function QuoteWizard() {
     }
 
     if (currentStep === 4) {
-      if (!formData.name.trim() || !formData.phone.trim()) {
-        return 'Inserisci nome e numero di telefono per completare la richiesta.';
+      if (!formData.name.trim()) {
+        return 'Inserisci il tuo nome per completare la richiesta.';
+      }
+      if (!formData.phone.trim()) {
+        return 'Inserisci il numero di telefono per completare la richiesta.';
+      }
+      if (!isValidItalianPhone(formData.phone)) {
+        return 'Inserisci un numero italiano valido (es. 333 123 4567 o 06 1234567).';
       }
     }
 
