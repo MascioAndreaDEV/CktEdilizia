@@ -17,9 +17,42 @@
   --color-text: #14213d;         /* Testo principale scuro ad alta leggibilità */
   --color-muted: #4a5568;        /* Testo secondario / didascalie */
 
-  /* === SOTTOSEZIONE: TIPOGRAFIA UFFICIALE === */
+  /* === SOTTOSEZIONE: TIPOGRAFIA Ufficiale === */
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "DM Sans", sans-serif;
+}
+
+/* === SEZIONE 2B: TOKEN SEMANTICI DINAMICI LIGHT / DARK MODE === */
+/* In :root (Light) e :root.dark (Dark, attivo di default) rimappiamo solo superfici,
+   testi e bordi restando fedeli al 100% alla palette Black & Gold Elegance. */
+:root {
+  --theme-page: #f4f4f5;
+  --theme-card: #ffffff;
+  --theme-card-soft: #e5e5e5;
+  --theme-input: #ffffff;
+  --theme-ink: #14213d;
+  --theme-ink-muted: #4a5568;
+  --theme-line: rgba(20, 33, 61, 0.14);
+}
+
+:root.dark {
+  --theme-page: #000000;
+  --theme-card: #14213d;
+  --theme-card-soft: #0d1629;
+  --theme-input: #090f1d;
+  --theme-ink: #ffffff;
+  --theme-ink-muted: #e5e5e5;
+  --theme-line: rgba(252, 163, 17, 0.25);
+}
+
+@theme inline {
+  --color-page: var(--theme-page);
+  --color-card: var(--theme-card);
+  --color-card-soft: var(--theme-card-soft);
+  --color-input: var(--theme-input);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-line: var(--theme-line);
 }
 
 /* === SEZIONE 3: REGOLE GLOBALI MOBILE-FIRST & SMOOTH SCROLL === */
