@@ -318,6 +318,7 @@ export default function QuoteWizard() {
           <StepLocationScope
             formData={formData}
             onChange={handleFieldChange}
+            onAdvance={handleNext}
           />
         )}
 
@@ -335,6 +336,7 @@ export default function QuoteWizard() {
             formData={formData}
             attachments={attachments}
             onFieldChange={handleFieldChange}
+            onSubmit={handleSendWhatsapp}
           />
         )}
       </div>
@@ -357,9 +359,9 @@ export default function QuoteWizard() {
           <button
             type="button"
             onClick={handleBack}
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-card-soft px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-ink transition hover:border-accent active:scale-95 sm:flex-initial"
+            className="group flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-card-soft px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-ink transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 sm:flex-initial"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
             Indietro
           </button>
         ) : (
@@ -370,16 +372,16 @@ export default function QuoteWizard() {
           <button
             type="button"
             onClick={handleNext}
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 sm:flex-initial sm:text-sm"
+            className="group flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-95 sm:flex-initial sm:text-sm"
           >
             Avanti
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </button>
         ) : (
           <button
             type="button"
             onClick={handleSendWhatsapp}
-            className="animate-cta-glow flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent transition hover:brightness-105 active:scale-95 sm:flex-initial sm:text-sm"
+            className="animate-cta-glow flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-95 sm:flex-initial sm:text-sm"
           >
             <MessageCircle className="h-4 w-4" />
             Invia su WhatsApp

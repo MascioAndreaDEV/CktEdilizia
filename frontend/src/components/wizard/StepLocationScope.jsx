@@ -3,7 +3,14 @@ import { Check, MapPin, Ruler } from 'lucide-react';
 import { WIZARD_CONDITIONS, WIZARD_ROME_ZONES } from '../../config/siteConfig';
 
 // === SEZIONE 2: STEP 2 - ZONA DI ROMA, METRATURA/STANZE E STATO AMBIENTI ===
-export default function StepLocationScope({ formData, onChange }) {
+export default function StepLocationScope({ formData, onChange, onAdvance }) {
+  // Consente di passare allo step successivo premendo Invio negli input testuali/numerici
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && onAdvance) {
+      event.preventDefault();
+      onAdvance();
+    }
+  };
   // Aggiunge o rimuove una condizione dall'array formData.conditions (multi-selezione)
   const handleToggleCondition = (conditionLabel) => {
     const current = formData.conditions || [];
@@ -35,6 +42,7 @@ export default function StepLocationScope({ formData, onChange }) {
             type="text"
             value={formData.zone}
             onChange={(event) => onChange('zone', event.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder="Es. Monteverde, San Giovanni, Frascati..."
             className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           />
@@ -103,6 +111,7 @@ export default function StepLocationScope({ formData, onChange }) {
             inputMode="numeric"
             value={formData.scopeValue}
             onChange={(event) => onChange('scopeValue', event.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder={
               formData.scopeMode === 'sqm'
                 ? 'Es. 85 (m² approssimativi)'
@@ -131,7 +140,7 @@ export default function StepLocationScope({ formData, onChange }) {
                 type="button"
                 aria-pressed={isChecked}
                 onClick={() => handleToggleCondition(condition)}
-                className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs font-medium transition sm:text-sm ${
+                className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs font-medium transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm ${
                   isChecked
                     ? 'border-accent bg-accent/20 font-semibold text-ink'
                     : 'border-line bg-input text-ink hover:border-accent/50'
@@ -139,7 +148,7 @@ export default function StepLocationScope({ formData, onChange }) {
               >
                 <span>{condition}</span>
                 {isChecked && (
-                  <Check className="h-4 w-4 shrink-0 text-accent" />
+                  <Check className="animate-check-pop h-4 w-4 shrink-0 text-accent" />
                 )}
               </button>
             );

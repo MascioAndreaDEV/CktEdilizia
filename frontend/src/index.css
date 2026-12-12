@@ -155,12 +155,33 @@ body {
   animation: progressShimmer 2.6s linear infinite;
 }
 
+/* Micro-bounce elastico per l'icona di conferma (Check) alla selezione */
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wizard-step,
   .animate-wizard-shake,
   .animate-attachment-in,
   .animate-cta-glow,
-  .progress-shimmer {
+  .progress-shimmer,
+  .animate-check-pop {
     animation: none;
   }
 }

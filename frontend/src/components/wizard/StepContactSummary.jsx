@@ -15,8 +15,17 @@ export default function StepContactSummary({
   formData,
   attachments,
   onFieldChange,
+  onSubmit,
 }) {
   const [copied, setCopied] = useState(false);
+
+  // Consente l'invio rapido premendo Invio nei campi Nome o Telefono
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && onSubmit) {
+      event.preventDefault();
+      onSubmit();
+    }
+  };
 
   // Generiamo in tempo reale il testo completo che verrà inviato su WhatsApp
   const previewMessage = buildWizardMessage(formData, attachments);
@@ -59,6 +68,7 @@ export default function StepContactSummary({
                 autoComplete="name"
                 value={formData.name}
                 onChange={(event) => onFieldChange('name', event.target.value)}
+                onKeyDown={handleKeyDown}
                 placeholder="Es. Marco Rossi"
                 className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
@@ -81,6 +91,7 @@ export default function StepContactSummary({
                 autoComplete="tel"
                 value={formData.phone}
                 onChange={(event) => onFieldChange('phone', event.target.value)}
+                onKeyDown={handleKeyDown}
                 placeholder="Es. 333 123 4567"
                 className="min-h-[44px] w-full rounded-xl border border-line bg-input py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
