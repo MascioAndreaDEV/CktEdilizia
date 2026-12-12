@@ -188,7 +188,7 @@ export default function QuoteWizard() {
     return (
       <section
         aria-label="Conferma richiesta inviata"
-        className="animate-wizard-step rounded-2xl border border-line bg-card p-6 text-center shadow-xl transition-colors duration-300 sm:p-10"
+        className="animate-wizard-step wizard-glass-card rounded-2xl border border-line border-t-2 border-t-accent/60 p-6 text-center shadow-2xl transition-colors duration-300 sm:p-10"
       >
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/20 text-accent">
           <CheckCircle2 className="h-9 w-9" />
@@ -232,7 +232,7 @@ export default function QuoteWizard() {
   return (
     <section
       aria-label="Wizard richiesta panoramica lavoro"
-      className="rounded-2xl border border-line bg-card p-5 shadow-xl transition-colors duration-300 sm:p-8"
+      className="wizard-glass-card rounded-2xl border border-line border-t-2 border-t-accent/60 p-5 shadow-2xl transition-colors duration-300 sm:p-8"
     >
       {/* === SEZIONE 5: BARRA DI AVANZAMENTO, INDICATORI STEP E TASTO RESET === */}
       <div className="mb-6">

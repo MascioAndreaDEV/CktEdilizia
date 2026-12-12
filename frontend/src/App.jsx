@@ -10,14 +10,14 @@ export default function App() {
   return (
     /* flex-col + min-h-screen mantiene il Footer ancorato in basso;
        pb-24 su mobile evita che la MobileStickyBar copra i pulsanti del wizard */
-    <div className="flex min-h-screen flex-col bg-page pb-24 text-ink font-body transition-colors duration-300 md:pb-0">
+    <div className="bg-page-texture flex min-h-screen flex-col bg-page pb-24 text-ink font-body transition-colors duration-300 md:pb-0">
       {/* === SEZIONE 3: HEADER COMPATTO === */}
       <Navbar />
 
       {/* === SEZIONE 4: CONTENUTO PRINCIPALE CON TOP-BANNER NAVY E CARD FLOTTANTE === */}
       <main className="flex flex-1 flex-col">
-        {/* Fascia superiore Blu Navy con bagliore oro discreto per dare profondità */}
-        <div className="relative overflow-hidden bg-primary px-4 pt-7 pb-16 text-center text-white sm:pt-10 sm:pb-20 md:px-6">
+        {/* Fascia superiore Blu Navy con griglia blueprint e fusione continua in Dark Mode */}
+        <div className="bg-blueprint-banner relative overflow-hidden bg-primary px-4 pt-7 pb-16 text-center text-white dark:bg-transparent sm:pt-10 sm:pb-20 md:px-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-20 right-1/2 h-56 w-56 translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
@@ -54,8 +54,12 @@ export default function App() {
           </div>
         </div>
 
-        {/* Contenitore flottante: -mt-10/-mt-12 sovrappone la card bianca al bordo inferiore Navy */}
+        {/* Contenitore flottante: -mt-10/-mt-12 sovrappone la card al bordo Navy con alone oro dietro */}
         <div className="relative z-10 mx-auto -mt-10 w-full max-w-3xl flex-1 px-4 pb-8 md:-mt-12 md:px-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 top-6 -z-10 h-64 rounded-full bg-accent/10 blur-3xl"
+          />
           <QuoteWizard />
         </div>
       </main>

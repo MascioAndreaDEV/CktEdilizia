@@ -37,13 +37,13 @@
 }
 
 :root.dark {
-  --theme-page: #000000;
-  --theme-card: #14213d;
-  --theme-card-soft: #0d1629;
-  --theme-input: #090f1d;
+  --theme-page: #14213d;
+  --theme-card: #0e182e;
+  --theme-card-soft: #091020;
+  --theme-input: #080e1c;
   --theme-ink: #ffffff;
   --theme-ink-muted: #e5e5e5;
-  --theme-line: rgba(252, 163, 17, 0.25);
+  --theme-line: rgba(252, 163, 17, 0.28);
 }
 
 @theme inline {
@@ -141,4 +141,52 @@ body {
   .animate-cta-glow {
     animation: none;
   }
+}
+
+/* === SEZIONE 5: PATTERN ARCHITETTONICI LEGGERI (BLUEPRINT & TEXTURE) === */
+/* Griglia tecnica stile planimetria/cantiere in oro a bassissima opacità per il Top-Banner */
+.bg-blueprint-banner {
+  background-image:
+    linear-gradient(to right, rgba(252, 163, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(252, 163, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(252, 163, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(252, 163, 17, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+}
+
+/* Micro-trama a punti discreta sullo sfondo pagina (si adatta a Light e Dark Mode) */
+.bg-page-texture {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+:root.dark .bg-page-texture {
+  background-image:
+    radial-gradient(rgba(252, 163, 17, 0.08) 1px, transparent 1px),
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(252, 163, 17, 0.12),
+      rgba(28, 46, 82, 0.45) 45%,
+      #0c1528 100%
+    );
+  background-size: 20px 20px, 100% 100%;
+}
+
+/* Superficie vetro satinato (glassmorphism) con sfumatura interna in simbiosi con lo sfondo */
+.wizard-glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(244, 244, 248, 0.85)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root.dark .wizard-glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(13, 22, 43, 0.82),
+    rgba(8, 14, 28, 0.88)
+  );
 }
