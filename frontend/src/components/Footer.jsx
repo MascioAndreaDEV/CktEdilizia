@@ -6,10 +6,10 @@ import { SITE_CONFIG } from '../config/siteConfig';
 const CURRENT_YEAR = new Date().getFullYear();
 
 // === SEZIONE 2: FOOTER ESSENZIALE PER SPA ===
-// Mantiene solo identità del brand, area operativa e recapito diretto senza link obsoleti.
+// Coerente con Navbar e Top-Banner (Blu Navy in Light Mode, vetro Navy profondo in Dark Mode).
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-secondary text-white">
+    <footer className="border-t border-line bg-primary text-white transition-colors duration-300 dark:bg-[#0B1324]/75 dark:backdrop-blur-md">
       {/* === SEZIONE 3: CONTENITORE COMPATTO MOBILE-FIRST === */}
       <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center md:px-6">
         {/* Identità Brand & Zona */}

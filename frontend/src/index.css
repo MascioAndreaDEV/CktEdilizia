@@ -134,11 +134,33 @@ body {
   animation: ctaSoftGlow 2.2s ease-in-out infinite;
 }
 
+/* Riflesso luminoso scorrevole sulla barra di avanzamento */
+@keyframes progressShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progress-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    #fca311 0%,
+    #ffd166 45%,
+    #fca311 100%
+  );
+  background-size: 200% 100%;
+  animation: progressShimmer 2.6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wizard-step,
   .animate-wizard-shake,
   .animate-attachment-in,
-  .animate-cta-glow {
+  .animate-cta-glow,
+  .progress-shimmer {
     animation: none;
   }
 }

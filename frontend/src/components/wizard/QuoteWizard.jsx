@@ -56,6 +56,11 @@ function isValidItalianPhone(rawPhone) {
   return /^(3\d{8,9}|0\d{5,10})$/.test(cleaned);
 }
 
+// Scrolla fluidamente verso l'inizio della pagina ad ogni cambio di passaggio
+function scrollToPageTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 // === SEZIONE 3: COMPONENTE CONTENITORE QUOTE WIZARD ===
 export default function QuoteWizard() {
   const [currentStep, setCurrentStep] = useState(() => {
@@ -114,6 +119,7 @@ export default function QuoteWizard() {
     } catch {
       // Ignora errori storage
     }
+    scrollToPageTop();
   };
 
   // Controlla che i campi obbligatori dello step corrente siano compilati prima di avanzare
@@ -159,11 +165,13 @@ export default function QuoteWizard() {
     }
     setError('');
     setCurrentStep((prev) => Math.min(prev + 1, WIZARD_STEPS.length));
+    scrollToPageTop();
   };
 
   const handleBack = () => {
     setError('');
     setCurrentStep((prev) => Math.max(prev - 1, 1));
+    scrollToPageTop();
   };
 
   // Valida Nome e Telefono allo Step 4, apre WhatsApp e mostra la schermata di conferma
@@ -178,6 +186,7 @@ export default function QuoteWizard() {
     const whatsappUrl = getWhatsappUrl(message);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setIsSubmitted(true);
+    scrollToPageTop();
   };
 
   // === SEZIONE 4B: SCHERMATA FINALE DI CONFERMA POST-INVIO ===
@@ -232,7 +241,7 @@ export default function QuoteWizard() {
   return (
     <section
       aria-label="Wizard richiesta panoramica lavoro"
-      className="wizard-glass-card rounded-2xl border border-line border-t-2 border-t-accent/60 p-5 shadow-2xl transition-colors duration-300 sm:p-8"
+      className="wizard-glass-card rounded-2xl border border-line border-t-2 border-t-accent/60 p-4 shadow-2xl transition-colors duration-300 sm:p-6 lg:p-8"
     >
       {/* === SEZIONE 5: BARRA DI AVANZAMENTO, INDICATORI STEP E TASTO RESET === */}
       <div className="mb-6">
@@ -259,10 +268,10 @@ export default function QuoteWizard() {
           </div>
         </div>
 
-        {/* Barra di progresso continua sincronizzata con l'animazione dello step */}
-        <div className="h-2 w-full overflow-hidden rounded-full bg-card-soft">
+        {/* Barra di progresso continua sincronizzata con effetto shimmer oro */}
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-card-soft">
           <div
-            className="h-full rounded-full bg-accent transition-all duration-500 ease-out"
+            className="progress-shimmer h-full rounded-full transition-all duration-500 ease-out"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
@@ -342,26 +351,26 @@ export default function QuoteWizard() {
         </div>
       )}
 
-      {/* === SEZIONE 8: PULSANTI DI NAVIGAZIONE INDIETRO / AVANTI / INVIA (MOBILE-FIRST) === */}
+      {/* === SEZIONE 8: PULSANTI DI NAVIGAZIONE MOBILE-FIRST (FLEX-1 SU SMARTPHONE) -> DESKTOP === */}
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
         {currentStep > 1 ? (
           <button
             type="button"
             onClick={handleBack}
-            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-card-soft px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-ink transition hover:border-accent active:scale-95"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-card-soft px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-ink transition hover:border-accent active:scale-95 sm:flex-initial"
           >
             <ArrowLeft className="h-4 w-4" />
             Indietro
           </button>
         ) : (
-          <div />
+          <div className="hidden sm:block" />
         )}
 
         {currentStep < WIZARD_STEPS.length ? (
           <button
             type="button"
             onClick={handleNext}
-            className="flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 sm:text-sm"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 sm:flex-initial sm:text-sm"
           >
             Avanti
             <ArrowRight className="h-4 w-4" />
@@ -370,7 +379,7 @@ export default function QuoteWizard() {
           <button
             type="button"
             onClick={handleSendWhatsapp}
-            className="animate-cta-glow flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent transition hover:brightness-105 active:scale-95 sm:text-sm"
+            className="animate-cta-glow flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent transition hover:brightness-105 active:scale-95 sm:flex-initial sm:text-sm"
           >
             <MessageCircle className="h-4 w-4" />
             Invia su WhatsApp
