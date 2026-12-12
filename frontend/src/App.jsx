@@ -1,4 +1,5 @@
-// === SEZIONE 1: IMPORT DEI COMPONENTI SPA ===
+// === SEZIONE 1: IMPORT DEI COMPONENTI SPA E ICONE ===
+import { Award, Clock, MapPin } from 'lucide-react';
 import Navbar from './components/Navbar';
 import QuoteWizard from './components/wizard/QuoteWizard';
 import Footer from './components/Footer';
@@ -34,6 +35,22 @@ export default function App() {
               Rispondi a poche domande e allega eventuali foto: otterrai subito
               un messaggio chiaro pronto da inviare.
             </p>
+
+            {/* Micro-badge di fiducia compatti (Mobile-First, wrappano su schermi stretti) */}
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-white/90">
+              <li className="inline-flex items-center gap-1.5">
+                <Award className="h-3.5 w-3.5 text-accent" />
+                <span>10+ Anni Esperienza</span>
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-accent" />
+                <span>Roma e Dintorni</span>
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-accent" />
+                <span>Risposta in 24h</span>
+              </li>
+            </ul>
           </div>
         </div>
 
