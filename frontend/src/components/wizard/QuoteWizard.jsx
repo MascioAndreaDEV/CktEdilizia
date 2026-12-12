@@ -123,10 +123,10 @@ export default function QuoteWizard() {
           </span>
         </div>
 
-        {/* Barra di progresso continua */}
+        {/* Barra di progresso continua sincronizzata con l'animazione dello step */}
         <div className="h-2 w-full overflow-hidden rounded-full bg-surface">
           <div
-            className="h-full rounded-full bg-accent transition-all duration-300"
+            className="h-full rounded-full bg-accent transition-all duration-500 ease-out"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
@@ -197,8 +197,9 @@ export default function QuoteWizard() {
       {/* === SEZIONE 7: MESSAGGIO DI ERRORE VALIDAZIONE INLINE === */}
       {error && (
         <div
+          key={error}
           role="alert"
-          className="mt-5 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800 sm:text-sm"
+          className="animate-wizard-shake mt-5 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800 sm:text-sm"
         >
           <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
           <span>{error}</span>
@@ -233,7 +234,7 @@ export default function QuoteWizard() {
           <button
             type="button"
             onClick={handleSendWhatsapp}
-            className="flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 sm:text-sm"
+            className="animate-cta-glow flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent transition hover:brightness-105 active:scale-95 sm:text-sm"
           >
             <MessageCircle className="h-4 w-4" />
             Invia su WhatsApp

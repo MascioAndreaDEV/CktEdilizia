@@ -140,7 +140,7 @@ export default function StepAttachmentsNotes({
             {attachments.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-primary/15 bg-white p-2.5 shadow-xs"
+                className="animate-attachment-in flex items-center justify-between gap-3 rounded-xl border border-primary/15 bg-white p-2.5 shadow-xs"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {item.isImage && item.previewUrl ? (
