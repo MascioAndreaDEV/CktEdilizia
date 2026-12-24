@@ -35,14 +35,14 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6 sm:py-3">
         {/* Blocco Sinistro: Logo CktEdilizia + Sottotitolo "Roma e Dintorni" */}
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-on-accent shadow-sm sm:h-10 sm:w-10">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-primary shadow-sm sm:h-10 sm:w-10">
             <Hammer className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="flex flex-col">
             <span className="font-heading text-base font-bold uppercase leading-none tracking-tight text-white sm:text-lg md:text-xl">
               {SITE_CONFIG.brandName}
             </span>
-            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-accent">
+            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-zinc-300">
               <MapPin className="h-3 w-3 shrink-0" />
               <span>{SITE_CONFIG.serviceArea}</span>
             </span>
@@ -56,7 +56,7 @@ export default function Navbar() {
             onClick={() => setIsDark((prev) => !prev)}
             aria-label={isDark ? 'Passa a tema chiaro' : 'Passa a tema scuro'}
             title={isDark ? 'Tema chiaro' : 'Tema scuro'}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/5 text-accent transition hover:bg-white/15 active:scale-95"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:bg-white/15 active:scale-95"
           >
             {isDark ? (
               <Sun className="h-4 w-4" />
@@ -67,7 +67,7 @@ export default function Navbar() {
 
           <a
             href={SITE_CONFIG.phoneHref}
-            className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-accent px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition hover:brightness-105 active:scale-95 md:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-white px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-primary shadow-md transition hover:bg-zinc-100 active:scale-95 md:inline-flex"
           >
             <Phone className="h-4 w-4 shrink-0" />
             <span>{SITE_CONFIG.phoneDisplay}</span>

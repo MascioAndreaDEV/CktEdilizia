@@ -6,15 +6,15 @@ import { SITE_CONFIG } from '../config/siteConfig';
 const CURRENT_YEAR = new Date().getFullYear();
 
 // === SEZIONE 2: FOOTER ESSENZIALE PER SPA ===
-// Coerente con Navbar e Top-Banner (Blu Navy in Light Mode, vetro Navy profondo in Dark Mode).
+// Coerente con Navbar e Top-Banner (Antracite in Light Mode, vetro Carbone in Dark Mode).
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-primary text-white transition-colors duration-300 dark:bg-[#0B1324]/75 dark:backdrop-blur-md">
+    <footer className="border-t border-line bg-primary text-white transition-colors duration-300 dark:bg-[#09090b]/85 dark:backdrop-blur-md">
       {/* === SEZIONE 3: CONTENITORE COMPATTO MOBILE-FIRST === */}
       <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center md:px-6">
         {/* Identità Brand & Zona */}
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary">
             <Hammer className="h-4 w-4" />
           </div>
           <div>
@@ -22,7 +22,7 @@ export default function Footer() {
               {SITE_CONFIG.brandName} — {SITE_CONFIG.experienceBadge}
             </p>
             <p className="inline-flex items-center gap-1 text-xs text-white/70">
-              <MapPin className="h-3 w-3 text-accent" />
+              <MapPin className="h-3 w-3 text-zinc-300" />
               {SITE_CONFIG.tagline} • {SITE_CONFIG.serviceArea}
             </p>
           </div>
@@ -32,7 +32,7 @@ export default function Footer() {
         <div className="flex flex-col items-start gap-1 text-xs text-white/65 sm:items-end">
           <a
             href={SITE_CONFIG.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-accent transition hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-white transition hover:underline"
           >
             <Phone className="h-3.5 w-3.5" />
             {SITE_CONFIG.phoneDisplay}

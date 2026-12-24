@@ -20,16 +20,16 @@ export default function App() {
         <div className="bg-blueprint-banner relative overflow-hidden bg-primary px-3 pt-5 pb-12 text-center text-white dark:bg-transparent sm:px-6 sm:pt-8 sm:pb-16 md:pt-10 md:pb-20">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-20 right-1/2 h-56 w-56 translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
+            className="pointer-events-none absolute -top-20 right-1/2 h-56 w-56 translate-x-1/2 rounded-full bg-white/10 blur-3xl"
           />
 
           <div className="relative mx-auto max-w-2xl">
-            <span className="inline-block rounded-full border border-accent/40 bg-accent/15 px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-accent sm:px-3.5 sm:text-xs">
+            <span className="inline-block rounded-full border border-white/25 bg-white/10 px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
               Panoramica Rapida in 4 Passaggi
             </span>
             <h1 className="mt-2.5 font-heading text-xl font-bold uppercase tracking-tight text-white sm:mt-3 sm:text-2xl lg:text-3xl">
               Prepara la tua richiesta per{' '}
-              <span className="text-accent">CktEdilizia</span>
+              <span className="text-zinc-200 underline decoration-white/30 underline-offset-4">CktEdilizia</span>
             </h1>
             <p className="mt-1.5 text-xs text-white/80 sm:mt-2 sm:text-sm md:text-base">
               Rispondi a poche domande e allega eventuali foto: otterrai subito
@@ -39,15 +39,15 @@ export default function App() {
             {/* Micro-badge di fiducia compatti (Mobile-First, wrappano su schermi stretti) */}
             <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-white/90 sm:mt-4 sm:gap-x-5 sm:text-xs">
               <li className="inline-flex items-center gap-1.5">
-                <Award className="h-3.5 w-3.5 text-accent" />
+                <Award className="h-3.5 w-3.5 text-zinc-300" />
                 <span>10+ Anni Esperienza</span>
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-accent" />
+                <MapPin className="h-3.5 w-3.5 text-zinc-300" />
                 <span>Roma e Dintorni</span>
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-accent" />
+                <Clock className="h-3.5 w-3.5 text-zinc-300" />
                 <span>Risposta in 24h</span>
               </li>
             </ul>

@@ -5,45 +5,47 @@
 /* === SEZIONE 2: DESIGN SYSTEM DEFINITIVO IN @theme (TAILWIND CSS V4) === */
 /* La direttiva @theme genera automaticamente tutte le utility classes semantiche
    (bg-primary, text-accent, font-heading, font-body, ecc.) usando i token approvati dal cliente:
-   - Palette: Black & Gold Elegance (#14213D, #000000, #FCA311, #E5E5E5, #FFFFFF)
+   - Palette: Gesso & Antracite (#FFFFFF, #F4F4F5, #E4E4E7, #52525B, #18181B)
    - Tipografia: Space Grotesk (Titoli) + DM Sans (Testo) */
 @theme {
-  /* === SOTTOSEZIONE: PALETTE COLORI BLACK & GOLD ELEGANCE === */
-  --color-primary: #14213d;      /* Blu Navy profondo per header, hero e sezioni forti */
-  --color-secondary: #000000;    /* Nero puro per contrasti netti e footer */
-  --color-accent: #fca311;       /* Oro/Ambra per CTA primarie e badge 10+ anni */
-  --color-on-accent: #000000;    /* Testo nero ad alto contrasto sopra i bottoni oro */
-  --color-bg: #ffffff;           /* Sfondo principale pulito e luminoso */
-  --color-surface: #e5e5e5;      /* Sfondo card servizi, target e box form */
-  --color-text: #14213d;         /* Testo principale scuro ad alta leggibilità */
-  --color-muted: #4a5568;        /* Testo secondario / didascalie */
+  /* === SOTTOSEZIONE: PALETTE COLORI GESSO & ANTRACITE === */
+  --color-primary: #18181b;      /* Antracite profondo per header, hero e footer */
+  --color-secondary: #09090b;    /* Nero Carbone per contrasti netti */
+  --color-bg: #ffffff;           /* Bianco Gesso puro per sfondi puliti */
+  --color-surface: #f4f4f5;      /* Grigio Polvere chiaro per card e box */
+  --color-text: #18181b;         /* Testo principale scuro ad alta leggibilità */
+  --color-muted: #52525b;        /* Grigio Ardesia per testi secondari e didascalie */
 
-  /* === SOTTOSEZIONE: TIPOGRAFIA Ufficiale === */
+  /* === SOTTOSEZIONE: TIPOGRAFIA UFFICIALE === */
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "DM Sans", sans-serif;
 }
 
 /* === SEZIONE 2B: TOKEN SEMANTICI DINAMICI LIGHT / DARK MODE === */
-/* In :root (Light) e :root.dark (Dark, attivo di default) rimappiamo solo superfici,
-   testi e bordi restando fedeli al 100% alla palette Black & Gold Elegance. */
+/* In :root (Light) e :root.dark (Dark) rimappiamo superfici, testi, bordi e accento
+   monocromatico restando fedeli alla palette Gesso & Antracite. */
 :root {
-  --theme-page: #f4f4f5;
+  --theme-page: #ffffff;
   --theme-card: #ffffff;
-  --theme-card-soft: #e5e5e5;
+  --theme-card-soft: #f4f4f5;
   --theme-input: #ffffff;
-  --theme-ink: #14213d;
-  --theme-ink-muted: #4a5568;
-  --theme-line: rgba(20, 33, 61, 0.14);
+  --theme-ink: #18181b;
+  --theme-ink-muted: #52525b;
+  --theme-line: #e4e4e7;
+  --theme-accent: #18181b;
+  --theme-on-accent: #ffffff;
 }
 
 :root.dark {
-  --theme-page: #14213d;
-  --theme-card: #0e182e;
-  --theme-card-soft: #091020;
-  --theme-input: #080e1c;
+  --theme-page: #18181b;
+  --theme-card: #121215;
+  --theme-card-soft: #27272a;
+  --theme-input: #09090b;
   --theme-ink: #ffffff;
-  --theme-ink-muted: #e5e5e5;
-  --theme-line: rgba(252, 163, 17, 0.28);
+  --theme-ink-muted: #a1a1aa;
+  --theme-line: rgba(255, 255, 255, 0.14);
+  --theme-accent: #ffffff;
+  --theme-on-accent: #18181b;
 }
 
 @theme inline {
@@ -54,6 +56,8 @@
   --color-ink: var(--theme-ink);
   --color-ink-muted: var(--theme-ink-muted);
   --color-line: var(--theme-line);
+  --color-accent: var(--theme-accent);
+  --color-on-accent: var(--theme-on-accent);
 }
 
 /* === SEZIONE 3: REGOLE GLOBALI MOBILE-FIRST & SMOOTH SCROLL === */
@@ -119,14 +123,14 @@ body {
   animation: attachmentPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Bagliore oro discreto sul pulsante conclusivo WhatsApp */
+/* Ombra discreta e pulita sul pulsante conclusivo WhatsApp */
 @keyframes ctaSoftGlow {
   0%,
   100% {
-    box-shadow: 0 4px 14px rgba(252, 163, 17, 0.35);
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.18);
   }
   50% {
-    box-shadow: 0 6px 24px rgba(252, 163, 17, 0.65);
+    box-shadow: 0 6px 22px rgba(24, 24, 27, 0.32);
   }
 }
 
@@ -134,7 +138,7 @@ body {
   animation: ctaSoftGlow 2.2s ease-in-out infinite;
 }
 
-/* Riflesso luminoso scorrevole sulla barra di avanzamento */
+/* Riflesso luminoso scorrevole monocromatico sulla barra di avanzamento */
 @keyframes progressShimmer {
   0% {
     background-position: -200% 0;
@@ -147,9 +151,9 @@ body {
 .progress-shimmer {
   background-image: linear-gradient(
     90deg,
-    #fca311 0%,
-    #ffd166 45%,
-    #fca311 100%
+    var(--theme-accent) 0%,
+    #71717a 45%,
+    var(--theme-accent) 100%
   );
   background-size: 200% 100%;
   animation: progressShimmer 2.6s linear infinite;
@@ -187,30 +191,30 @@ body {
 }
 
 /* === SEZIONE 5: PATTERN ARCHITETTONICI LEGGERI (BLUEPRINT & TEXTURE) === */
-/* Griglia tecnica stile planimetria/cantiere in oro a bassissima opacità per il Top-Banner */
+/* Griglia tecnica stile planimetria/cantiere in bianco a bassissima opacità per il Top-Banner */
 .bg-blueprint-banner {
   background-image:
-    linear-gradient(to right, rgba(252, 163, 17, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(252, 163, 17, 0.07) 1px, transparent 1px),
-    linear-gradient(to right, rgba(252, 163, 17, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(252, 163, 17, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
 }
 
 /* Micro-trama a punti discreta sullo sfondo pagina (si adatta a Light e Dark Mode) */
 .bg-page-texture {
-  background-image: radial-gradient(rgba(20, 33, 61, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.07) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 :root.dark .bg-page-texture {
   background-image:
-    radial-gradient(rgba(252, 163, 17, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
     radial-gradient(
       circle at 50% 18%,
-      rgba(252, 163, 17, 0.12),
-      rgba(28, 46, 82, 0.45) 45%,
-      #0c1528 100%
+      rgba(255, 255, 255, 0.05),
+      rgba(24, 24, 27, 0.65) 45%,
+      #09090b 100%
     );
   background-size: 20px 20px, 100% 100%;
 }
@@ -219,8 +223,8 @@ body {
 .wizard-glass-card {
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.92),
-    rgba(244, 244, 248, 0.85)
+    rgba(255, 255, 255, 0.94),
+    rgba(244, 244, 245, 0.88)
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -229,7 +233,7 @@ body {
 :root.dark .wizard-glass-card {
   background: linear-gradient(
     160deg,
-    rgba(13, 22, 43, 0.82),
-    rgba(8, 14, 28, 0.88)
+    rgba(24, 24, 27, 0.86),
+    rgba(9, 9, 11, 0.92)
   );
 }

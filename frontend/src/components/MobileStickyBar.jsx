@@ -15,10 +15,10 @@ export default function MobileStickyBar() {
     >
       {/* === SEZIONE 3: GRIGLIA A 2 COLONNE TOUCH-FRIENDLY (MIN-H-[48PX]) === */}
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
-        {/* Bottone 1 (Priorità Cliente): Chiamata Telefonica Diretta in Oro (#FCA311) */}
+        {/* Bottone 1 (Priorità Cliente): Chiamata Telefonica Diretta ad alto contrasto (Bianco su Antracite) */}
         <a
           href={SITE_CONFIG.phoneHref}
-          className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-on-accent shadow-md transition active:scale-95"
+          className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-3 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-primary shadow-md transition active:scale-95"
         >
           <Phone className="h-4 w-4 shrink-0" />
           <span>Chiama Ora</span>
@@ -31,7 +31,7 @@ export default function MobileStickyBar() {
           rel="noreferrer"
           className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-primary px-3 py-2.5 font-heading text-xs font-bold uppercase tracking-wide text-white shadow-md transition active:scale-95"
         >
-          <MessageCircle className="h-4 w-4 shrink-0 text-accent" />
+          <MessageCircle className="h-4 w-4 shrink-0 text-white" />
           <span>WhatsApp</span>
         </a>
       </div>
